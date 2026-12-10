@@ -55,7 +55,7 @@ Antes de começar a montagem, separe todos os componentes e prepare o software.
 ### 🏗️ Materiais da maquete
  
 - **Placa de MDF:** para a base, os pilares, o banco e o teto da parada.
-- **Tinta azul-marinho e rolinho:** para pintar as peças de MDF.
+- **Tintas e rolinho:** azul, preta e branca (misturadas para chegar a um azul-marinho), marrom e cinza, para pintar as peças de MDF.
 - **Grama sintética e uma faixa escura:** para o chão da parada e a calçada.
 - **Placa de acrílico transparente:** para a caixa que fica no teto e guarda as ventoinhas e o nebulizador.
 - **Recipiente com tampa e feltro:** o reservatório de água.
@@ -70,7 +70,13 @@ Antes de começar a montagem, separe todos os componentes e prepare o software.
  
 ### Passo 1: Pinte as peças de MDF
  
-Corte as peças da parada (pilares, banco, teto e base) e pinte de preto com o rolinho. Espere secar completamente antes de colar.
+Corte as peças da parada (pilares, banco, teto e base) e pinte com o rolinho:
+ 
+- **Parada:** azul-marinho. Nós chegamos a esse tom misturando tinta azul, preta e branca;
+- **Banco:** marrom;
+- **Hastes que seguram o teto:** cinza.
+ 
+Espere secar completamente antes de colar.
  
 > [!TIP]
 > Duas camadas finas de tinta ficam melhores do que uma grossa. No nosso teto, desenhamos com tinta branca as linhas de um **painel solar**, que representa a ideia de, no futuro, alimentar a parada com energia do sol.
