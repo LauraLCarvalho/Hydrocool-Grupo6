@@ -55,7 +55,7 @@ Antes de começar a montagem, separe todos os componentes e prepare o software.
 ### 🏗️ Materiais da maquete
  
 - **Placa de MDF:** para a base, os pilares, o banco e o teto da parada.
-- **Tinta preta e rolinho:** para pintar as peças de MDF.
+- **Tinta azul-marinho e rolinho:** para pintar as peças de MDF.
 - **Grama sintética e uma faixa escura:** para o chão da parada e a calçada.
 - **Placa de acrílico transparente:** para a caixa que fica no teto e guarda as ventoinhas e o nebulizador.
 - **Recipiente com tampa e feltro:** o reservatório de água.
