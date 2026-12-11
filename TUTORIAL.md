@@ -56,15 +56,14 @@ As duas bibliotecas são instaladas pela própria Arduino IDE (veja o Passo 5).
  
 ### 🏗️ Materiais da maquete
  
-- **Placa de MDF:** para a base, os pilares, o banco e o teto da parada.
+- **Placa de MDF:** para a base, os pilares, o banco e o teto da parada, e para a caixa do módulo do Hydrocool.
 - **Tintas e rolinho:** azul, preta e branca (misturadas para chegar a um azul-marinho), marrom e cinza, para pintar as peças de MDF.
 - **Grama sintética e uma faixa escura:** para o chão da parada e a calçada.
-- **Placa de acrílico transparente:** para a caixa que fica no teto e guarda as ventoinhas e o nebulizador.
 - **Caixa de acrílico com 3 furos:** o reservatório de água. Cada furo encaixa um piezo.
 - **Cola quente:** para fixar as peças.
  
 > [!TIP]
-> Não tem acrílico? Para um primeiro teste, uma caixa de papelão funciona bem: foi assim que fizemos o nosso protótipo não funcional, na Semana 9.
+> Quer testar o formato do módulo antes de cortar o MDF? Uma caixa de papelão funciona bem: foi assim que fizemos o nosso protótipo não funcional, na Semana 9. Só o reservatório precisa ser de acrílico (ou de outro material que não vaze), porque vai guardar água.
  
 ---
  
@@ -90,13 +89,24 @@ Espere secar completamente antes de colar.
 3. Cole o banco entre os pilares.
 4. Por último, cole o teto sobre os pilares.
  
-### Passo 3: Monte a caixa do teto
+### Passo 3: Monte o módulo do Hydrocool
  
-Monte a caixa de acrílico que vai ficar presa embaixo do teto. Ela guarda as **ventoinhas**, lado a lado e viradas para baixo, e o **nebulizador**. Deixe espaço para os fios passarem até o Arduino.
+O módulo é uma caixa de MDF que fica **ao lado do banco**, apoiada na base. Ele **não é colado na parada**.
+ 
+> [!NOTE]
+> Na parada de verdade, o módulo fica **preso sob o teto**, sobre os passageiros. No protótipo, deixamos o módulo ao lado do banco para que o público veja de perto como as ventoinhas e a névoa funcionam.
+ 
+1. Monte a caixa de MDF do módulo.
+2. Na parte da frente, faça os furos e fixe as **ventoinhas**.
+3. Dentro da caixa, acomode o **Arduino**, a **protoboard** e a **placa do nebulizador**. Deixe espaço para os fios.
+4. A parte de cima da caixa vai receber o **reservatório** (Passo 3.1).
+ 
+> [!TIP]
+> Como o módulo não é colado na parada, dá para tirá-lo do lugar para mexer na eletrônica ou encher o reservatório sem desmontar a maquete.
  
 ### Passo 3.1: Monte o reservatório
  
-1. Faça **3 furos** na caixa de acrílico do reservatório, do tamanho dos piezos.
+1. Faça **3 furos** na caixa de acrílico do reservatório, do tamanho dos piezos. O reservatório fica em cima do módulo.
 2. Encaixe **um piezo em cada furo**, de modo que a face que vibra fique em contato com a água.
 3. Confira se os encaixes estão bem vedados, para a água não vazar em cima da eletrônica.
 4. Ligue os fios dos piezos à placa driver do nebulizador.
@@ -151,7 +161,7 @@ Este é o esquemático do circuito, feito no Tinkercad:
  
 ### Passo 6: Junte tudo
  
-1. Fixe a caixa do teto na parada e organize os fios para que não apareçam na frente.
+1. Posicione o módulo na base, ao lado do banco, **sem colar na parada**, e organize os fios para que não apareçam na frente.
 2. Posicione o **sensor ultrassônico** voltado para o banco, onde os passageiros esperam.
 3. Posicione o **DHT22** perto do banco, mas **longe da névoa**, para a leitura não ser afetada pela água.
 4. Encha o reservatório.
@@ -232,6 +242,7 @@ Os limites ficam no começo do código, na seção `// Limites`. Por exemplo, pa
  
 Este tutorial monta uma **maquete**, criada para validar a lógica do Hydrocool. Em uma parada de verdade, a ideia é:
  
+- prender o **módulo sob o teto**, sobre os passageiros, em vez de deixá-lo ao lado do banco;
 - usar um **reservatório que coleta água da chuva**, com filtro, em vez de abastecer à mão;
 - ter um **sensor de nível de água**, para a névoa nunca funcionar com o reservatório vazio;
 - alimentar o sistema com **bateria e painel solar**, em vez de fonte e USB;
