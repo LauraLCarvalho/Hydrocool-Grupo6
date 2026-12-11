@@ -12,15 +12,15 @@ Imagine uma parada de ônibus ao meio-dia no Recife. Faz calor, o ar está úmid
  
 O Hydrocool **observa e decide**:
  
-1. 👀 **Tem alguém esperando?** Um sensor de presença responde.
+1. 👀 **Tem alguém esperando?** Um sensor ultrassônico mede se há alguém a até 1 metro.
 2. 🌡️ **Como está o clima?** Um sensor mede a temperatura e a umidade do ar.
-3. 🤔 **O que fazer?** O Arduino escolhe o melhor modo:
+3. 🤔 **O que fazer?** O Arduino escolhe o melhor modo, a cada 2 segundos:
  
 | Se… | Então… |
 |---|---|
-| Tem gente, está quente e o ar está seco | 🌀 Ventoinhas + 💧 névoa |
-| Tem gente, está quente, mas o ar está úmido | 🌀 Só ventoinhas |
-| Tem gente, mas está frio ou chovendo | 😴 Tudo desligado |
+| Tem gente, está quente (21 °C ou mais) e o ar está seco (umidade até 74%) | 🌀 Ventoinhas + 💧 névoa |
+| Tem gente, está quente, mas o ar está úmido (acima de 74%) | 🌀 Só ventoinhas |
+| Tem gente, mas está frio (abaixo de 21 °C) | 😴 Tudo desligado |
 | A parada está vazia | 😴 Modo de espera |
  
 > [!NOTE]
@@ -35,20 +35,22 @@ Antes de começar a montagem, separe todos os componentes e prepare o software.
 ### 💻 Software necessário
  
 - **Arduino IDE:** programa usado para escrever o código e enviá-lo para a placa. Download gratuito em [arduino.cc/en/software](https://www.arduino.cc/en/software).
-- **Biblioteca DHT sensor library (Adafruit):** permite ler o sensor de temperatura e umidade. É instalada pela própria Arduino IDE (veja o Passo 5).
+- **Biblioteca DHT sensor library (Adafruit):** permite ler o sensor de temperatura e umidade.
+- **Biblioteca Ultrasonic (Erick Simões):** permite ler o sensor ultrassônico em centímetros.
+ 
+As duas bibliotecas são instaladas pela própria Arduino IDE (veja o Passo 5).
  
 ### 🔌 Componentes eletrônicos
  
 - **1x Arduino Uno (ou compatível):** o "cérebro" da parada, que lê os sensores e toma as decisões.
-- **1x Sensor de temperatura e umidade (DHT11 ou DHT22):** mede o clima. O DHT22 é mais preciso.
-- **1x Sensor de presença ultrassônico (HC-SR04):** mede a distância até a pessoa mais próxima para saber se há alguém esperando.
-- **3x Coolers DC 5V (40 a 80 mm):** as ventoinhas.
-- **1x Transistor (2N2222 ou BC337):** funciona como um interruptor que o Arduino controla para ligar os coolers.
-- **1x Diodo (1N4007 ou 1N4148):** protege o circuito dos picos de tensão que os motores geram ao desligar.
-- **1x Módulo nebulizador ultrassônico (5V, tipo USB, com placa driver):** transforma a água em névoa fina.
-- **1x MOSFET IRLZ44N ou módulo relé 5V:** o interruptor que liga e desliga o nebulizador.
+- **1x Sensor de temperatura e umidade DHT22:** mede o clima.
+- **1x Sensor ultrassônico HC-SR04:** mede a distância até a pessoa mais próxima para saber se há alguém esperando.
+- **Coolers DC 5V (40 a 80 mm):** as ventoinhas.
+- **3 MOSFETs (canal N):** funcionam como interruptores eletrônicos que o Arduino controla. Dois ligam as ventoinhas, e um "aperta" o botão do nebulizador.
+- **Resistores:** para ligar os MOSFETs aos pinos do Arduino.
+- **Diodo (1N4007 ou 1N4148):** protege o circuito dos picos de tensão que os motores geram ao desligar.
+- **1x Módulo nebulizador ultrassônico (5V, tipo USB, com placa driver) e 3 piezos:** o **piezo** é um disquinho que vibra muito rápido, em ultrassom, e transforma a água em névoa fina. A placa driver faz os piezos vibrarem e tem um botão de ligar e desligar.
 - **1x Fonte de 5V separada:** alimenta o nebulizador, que consome mais energia do que o Arduino consegue fornecer.
-- **1x Sensor de nível de água:** avisa quando o reservatório está vazio.
 - **1x Protoboard e fios jumper:** para fazer as ligações sem solda.
 - **1x Cabo USB:** para ligar o Arduino ao computador.
  
@@ -58,7 +60,7 @@ Antes de começar a montagem, separe todos os componentes e prepare o software.
 - **Tintas e rolinho:** azul, preta e branca (misturadas para chegar a um azul-marinho), marrom e cinza, para pintar as peças de MDF.
 - **Grama sintética e uma faixa escura:** para o chão da parada e a calçada.
 - **Placa de acrílico transparente:** para a caixa que fica no teto e guarda as ventoinhas e o nebulizador.
-- **Recipiente com tampa e feltro:** o reservatório de água.
+- **Caixa de acrílico com 3 furos:** o reservatório de água. Cada furo encaixa um piezo.
 - **Cola quente:** para fixar as peças.
  
 > [!TIP]
@@ -90,28 +92,60 @@ Espere secar completamente antes de colar.
  
 ### Passo 3: Monte a caixa do teto
  
-Monte a caixa de acrílico que vai ficar presa embaixo do teto. Ela guarda as **três ventoinhas**, lado a lado e viradas para baixo, e o **nebulizador**. Deixe espaço para os fios passarem até o Arduino.
+Monte a caixa de acrílico que vai ficar presa embaixo do teto. Ela guarda as **ventoinhas**, lado a lado e viradas para baixo, e o **nebulizador**. Deixe espaço para os fios passarem até o Arduino.
+ 
+### Passo 3.1: Monte o reservatório
+ 
+1. Faça **3 furos** na caixa de acrílico do reservatório, do tamanho dos piezos.
+2. Encaixe **um piezo em cada furo**, de modo que a face que vibra fique em contato com a água.
+3. Confira se os encaixes estão bem vedados, para a água não vazar em cima da eletrônica.
+4. Ligue os fios dos piezos à placa driver do nebulizador.
+ 
+> [!TIP]
+> Com 3 piezos, a névoa sai em três pontos ao mesmo tempo e se espalha melhor pela parada, junto com o vento das ventoinhas.
  
 ### Passo 4: Monte o circuito
  
-Faça as ligações com o Arduino **desconectado** do computador e da energia.
+Faça as ligações com o Arduino **desconectado** do computador e da energia. Use esta tabela como guia:
+ 
+| Componente | Pino do Arduino |
+|---|:---:|
+| Ventoinhas (grupo 1) | D3 |
+| Ventoinhas (grupo 2) | D4 |
+| Sensor ultrassônico · Trig | D7 |
+| Sensor ultrassônico · Echo | D8 |
+| Nebulizador (sinal de "clique" no botão) | D10 |
+| Sensor DHT22 · Dados | D13 |
  
 1. **Barramentos:** na protoboard, crie uma linha de **5V** e uma de **GND** ligadas ao Arduino. Todos os componentes vão usar essas linhas.
-2. **Sensor de temperatura e umidade:** ligue o VCC no 5V, o GND no GND e o pino de dados em um pino digital do Arduino.
-3. **Sensor ultrassônico:** ligue o VCC no 5V, o GND no GND e os pinos **Trig** e **Echo** em dois pinos digitais.
-4. **Ventoinhas:** ligue os coolers por meio do **transistor**. O Arduino envia o sinal para a base do transistor, que liga ou desliga os coolers. Coloque o **diodo** em paralelo com os coolers, com a faixa do diodo voltada para o lado positivo.
-5. **Nebulizador:** ligue o módulo nebulizador por meio do **MOSFET** (ou do relé), alimentado pela **fonte de 5V separada**.
-6. **Sensor de nível:** coloque o sensor dentro do reservatório e ligue o sinal a um pino do Arduino.
-7. **GND comum:** ligue o GND da fonte separada ao GND do Arduino. Sem isso, o Arduino não consegue controlar o nebulizador.
+2. **Sensor DHT22:** ligue o VCC no 5V, o GND no GND e o pino de dados no **D13**.
+3. **Sensor ultrassônico:** ligue o VCC no 5V, o GND no GND, o **Trig no D7** e o **Echo no D8**.
+4. **Ventoinhas:** ligue cada grupo de coolers a um **MOSFET**, controlado pelos pinos **D3 e D4**. O Arduino envia o sinal para o MOSFET, que liga ou desliga os coolers. Coloque um **diodo** em paralelo com cada grupo de coolers, com a faixa do diodo voltada para o lado positivo.
+5. **Nebulizador:** ligue o terceiro **MOSFET** ao botão do módulo nebulizador e controle-o pelo **D10**. O MOSFET faz o papel do "dedo": quando o Arduino manda um pulso, é como se alguém apertasse o botão. Alimente o nebulizador pela **fonte de 5V separada**.
+6. **GND comum:** ligue o GND da fonte separada ao GND do Arduino. Sem isso, o Arduino não consegue controlar o nebulizador.
  
-> [!IMPORTANT]
-> **A preencher:** tabela com o pino do Arduino usado por cada componente e a imagem do esquemático, conforme a montagem final do grupo.
+Este é o esquemático do circuito, feito no Tinkercad:
+ 
+![Esquemático do circuito do Hydrocool no Tinkercad](docs/esquematico.png)
+ 
+> [!NOTE]
+> O Tinkercad não tem todas as peças que usamos, então algumas aparecem trocadas por equivalentes do simulador. **Os pinos são exatamente os mesmos** da montagem real.
+ 
+| No Tinkercad | Na montagem real |
+|---|---|
+| Bateria CR2032 | Fonte de 5V separada |
+| Mini protoboard com botão e 3 motores de vibração | Módulo nebulizador com o botão e os 3 piezos |
+| Sensor TMP | Sensor DHT22 (temperatura e umidade) |
+| MOSFETs genéricos (NMOS) | MOSFETs usados no protótipo |
+| 2 motores amarelos | Ventoinhas (grupos 1 e 2) |
  
 ### Passo 5: Programe o Arduino
  
 1. Conecte o Arduino ao computador com o cabo USB.
-2. Abra a Arduino IDE e vá em **Ferramentas → Gerenciar Bibliotecas**. Procure por **DHT sensor library** (Adafruit) e clique em **Instalar**. Se a IDE perguntar, instale também as dependências.
-3. Abra o código do Hydrocool (arquivo `.ino` deste repositório).
+2. Abra a Arduino IDE e vá em **Ferramentas → Gerenciar Bibliotecas**. Instale:
+   - **DHT sensor library** (Adafruit). Se a IDE perguntar, instale também as dependências;
+   - **Ultrasonic** (Erick Simões).
+3. Abra o arquivo `hydrocool.ino` deste repositório.
 4. Em **Ferramentas → Placa**, escolha **Arduino Uno**. Em **Ferramentas → Porta**, escolha a porta em que o Arduino aparece.
 5. Clique em **Carregar (→)** e espere a mensagem **"Carregamento concluído"**.
  
@@ -119,28 +153,32 @@ Faça as ligações com o Arduino **desconectado** do computador e da energia.
  
 1. Fixe a caixa do teto na parada e organize os fios para que não apareçam na frente.
 2. Posicione o **sensor ultrassônico** voltado para o banco, onde os passageiros esperam.
-3. Posicione o **sensor de temperatura e umidade** perto do banco, mas **longe da névoa**, para a leitura não ser afetada pela água.
-4. Encha o reservatório e ligue a fonte de 5V.
+3. Posicione o **DHT22** perto do banco, mas **longe da névoa**, para a leitura não ser afetada pela água.
+4. Encha o reservatório.
+5. **Confira se o nebulizador está desligado** e só então ligue a fonte de 5V e o Arduino.
+ 
+> [!IMPORTANT]
+> O Arduino não "vê" se o nebulizador está ligado: ele só lembra quantas vezes apertou o botão. Por isso, o sistema sempre deve começar com o **nebulizador desligado**. Se começar ligado, o Hydrocool vai fazer tudo ao contrário: ligar a névoa quando deveria desligar.
  
 ---
  
 ## 🕹️ Como usar na prática
  
-Com tudo ligado, o Hydrocool funciona sozinho. Faça estes testes para ver cada modo em ação:
+Com tudo ligado, o Hydrocool funciona sozinho e confere os sensores a cada 2 segundos. Faça estes testes para ver cada modo em ação:
  
 ### 😴 Teste 1: Parada vazia
  
-1. Deixe a frente do sensor ultrassônico livre.
+1. Deixe livre a frente do sensor ultrassônico (ninguém a até 1 metro).
 2. **Resultado esperado:** ventoinhas e névoa desligadas. A parada está em modo de espera, sem gastar água nem energia.
  
 ### 🌀 Teste 2: Chegou um passageiro
  
-1. Coloque a mão (ou um bonequinho) na frente do sensor, perto do banco.
-2. **Resultado esperado:** as ventoinhas ligam. Se o ar estiver seco, a névoa também liga.
+1. Coloque a mão (ou um bonequinho) a menos de 1 metro do sensor, perto do banco.
+2. **Resultado esperado:** com 21 °C ou mais, as ventoinhas ligam. Se a umidade estiver em até 74%, a névoa também liga. Você vai ver o nebulizador receber dois "cliques".
  
 ### 💧 Teste 3: Ar úmido
  
-1. Com alguém na frente do sensor, aumente a umidade perto do sensor de temperatura e umidade, por exemplo respirando perto dele.
+1. Com alguém na frente do sensor, respire perto do DHT22 para a umidade passar de 74%.
 2. **Resultado esperado:** a névoa desliga e só as ventoinhas continuam funcionando.
  
 ### 👋 Teste 4: O passageiro foi embora
@@ -149,7 +187,22 @@ Com tudo ligado, o Hydrocool funciona sozinho. Faça estes testes para ver cada 
 2. **Resultado esperado:** tudo desliga e o Hydrocool volta ao modo de espera.
  
 > [!TIP]
-> **Dica de teste:** abra o **Monitor Serial** da Arduino IDE (ícone de lupa, no canto superior direito) para ver, em tempo real, a distância medida, a temperatura, a umidade e o modo escolhido. Assim você entende **por que** o Hydrocool tomou cada decisão.
+> **Dica de teste:** abra o **Monitor Serial** da Arduino IDE (ícone de lupa, no canto superior direito) e escolha **9600 baud**. A cada 2 segundos aparece uma linha como esta:
+>
+> `Distancia: 45 cm | Temperatura: 27.30 C | Umidade: 68.00 % | Ventilador: LIGADO | Nevoa: LIGADA`
+>
+> Assim você entende **por que** o Hydrocool tomou cada decisão.
+ 
+### ⚙️ Quer mudar o comportamento?
+ 
+Os limites ficam no começo do código, na seção `// Limites`. Por exemplo, para as ventoinhas só ligarem com 28 °C ou mais, troque `TEMP_VENT = 21.0` por `TEMP_VENT = 28.0` e carregue o código de novo.
+ 
+| Constante | Valor atual | O que controla |
+|---|:---:|---|
+| `DIST_CM` | 100 | Até que distância (em cm) conta como "tem alguém na parada" |
+| `TEMP_VENT` | 21.0 | Temperatura mínima (em °C) para ligar as ventoinhas |
+| `TEMP_NEVOA` | 21.0 | Temperatura mínima (em °C) para ligar a névoa |
+| `UMID_NEVOA` | 74.0 | Umidade máxima (em %) para a névoa ligar |
  
 ---
  
@@ -157,17 +210,18 @@ Com tudo ligado, o Hydrocool funciona sozinho. Faça estes testes para ver cada 
  
 | Problema | O que verificar |
 |---|---|
-| As ventoinhas nunca ligam | O transistor está ligado do jeito certo? A distância de "presença" no código não está pequena demais? |
-| O Monitor Serial mostra "nan" na temperatura | O pino de dados do DHT está no pino certo? O tipo do sensor (DHT11 ou DHT22) no código é o mesmo do que você está usando? |
+| As ventoinhas nunca ligam | A temperatura está abaixo de 21 °C? O MOSFET está ligado do jeito certo? A pessoa está a menos de 100 cm do sensor? |
+| O Monitor Serial mostra "Erro na leitura do sensor DHT22" | O pino de dados do DHT22 está no D13? Os fios de 5V e GND estão firmes? Enquanto houver erro, o código mantém tudo desligado, por segurança. |
+| A névoa liga quando deveria desligar (e o contrário) | O nebulizador estava ligado quando o Arduino começou. Desligue tudo, deixe o nebulizador desligado e ligue de novo. |
 | O nebulizador não liga | A fonte de 5V separada está ligada? O GND dela está ligado ao GND do Arduino? Tem água no reservatório? |
+| A distância aparece como 0 | O Trig e o Echo estão trocados? Confira: Trig no D7 e Echo no D8. |
 | O Arduino reinicia quando os motores ligam | Os motores estão puxando energia demais do Arduino. Alimente-os pela fonte separada. |
-| A névoa molha tudo | O sensor de temperatura e umidade pode estar perto demais da névoa. Afaste-o. |
  
 ---
  
 ## ⚠️ Segurança
  
-- **Nunca ligue o nebulizador sem água.** O disco ultrassônico pode queimar.
+- **Nunca deixe o nebulizador funcionar sem água.** Os piezos podem queimar. O protótipo não tem sensor de nível, então confira o reservatório antes de ligar.
 - **Água e eletrônica não combinam.** Mantenha o Arduino, a protoboard e as fontes longe da névoa e do reservatório.
 - **Desligue tudo da energia** antes de mudar qualquer ligação.
 - Cuidado com a **cola quente**: ela queima.
@@ -179,8 +233,10 @@ Com tudo ligado, o Hydrocool funciona sozinho. Faça estes testes para ver cada 
 Este tutorial monta uma **maquete**, criada para validar a lógica do Hydrocool. Em uma parada de verdade, a ideia é:
  
 - usar um **reservatório que coleta água da chuva**, com filtro, em vez de abastecer à mão;
+- ter um **sensor de nível de água**, para a névoa nunca funcionar com o reservatório vazio;
 - alimentar o sistema com **bateria e painel solar**, em vez de fonte e USB;
-- usar componentes **mais resistentes**, próprios para ficar ao ar livre.
+- usar componentes **mais resistentes**, próprios para ficar ao ar livre;
+- ajustar os limites ao clima do Recife, por exemplo ligando as ventoinhas só a partir de temperaturas mais altas.
  
 > [!IMPORTANT]
 > A lógica de decisão (presença + temperatura + umidade) é exatamente a mesma na maquete e na parada de verdade. O que muda é o tamanho dos componentes e de onde vêm a água e a energia.
