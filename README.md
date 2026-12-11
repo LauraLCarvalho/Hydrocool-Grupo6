@@ -56,8 +56,8 @@ O Hydrocool resolve isso decidindo sozinho como se refrescar, a partir de dois s
  
 - Base com grama sintética e calçada;
 - Parada em MDF pintado: estrutura em azul-marinho, banco marrom e hastes cinza, com o teto imitando um painel solar;
-- Caixa de acrílico no teto, que abriga as ventoinhas e o nebulizador;
-- Reservatório de água: uma caixa de acrílico com 3 furos, um para cada piezo.
+- Módulo do Hydrocool: uma caixa de MDF com as ventoinhas na frente, que guarda a eletrônica e o nebulizador. No protótipo, ele fica apoiado na base, ao lado do banco, **sem ser colado na parada**, para que o público veja de perto como as ventoinhas e a névoa funcionam. No produto final, ele fica preso sob o teto;
+- Reservatório de água, em cima do módulo: uma caixa de acrílico com 3 furos, um para cada piezo.
  
 ---
  
@@ -162,6 +162,7 @@ O protótipo é uma versão em escala, pensada para validar a lógica de funcion
 | No conceito | No protótipo |
 |---|---|
 | Reservatório que coleta água da chuva, com filtro | Reservatório de acrílico abastecido manualmente |
+| Módulo preso sob o teto, sobre os passageiros | Módulo apoiado ao lado do banco, visível para o público |
 | Bateria, futuramente com painel solar | Fonte de 5V e USB |
 | Sensor de nível de água no reservatório | Verificação manual do nível de água |
 | Parada em tamanho real | Maquete em MDF, acrílico e grama sintética |
