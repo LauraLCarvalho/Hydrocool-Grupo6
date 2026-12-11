@@ -187,6 +187,7 @@ hydrocool/
 ├── hydrocool.ino      # código do Arduino
 ├── README.md          # este guia
 ├── TUTORIAL.md        # tutorial passo a passo para reproduzir o protótipo
+├── ESQUEMATICO.md     # documentação técnica: pinos, ligações e lógica do circuito
 └── docs/
     └── esquematico.png  # esquemático do circuito (Tinkercad)
 ```
