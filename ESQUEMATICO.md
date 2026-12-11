@@ -60,7 +60,7 @@ A tabela abaixo mostra como cada componente se liga ao Arduino Uno e às linhas 
  
 Para ver a disposição física dos componentes e dos jumpers na protoboard, use o diagrama abaixo, feito no Tinkercad:
  
-![Esquemático geral do circuito do Hydrocool](docs/esquematico.png)
+![Esquemático geral do circuito do Hydrocool](circuitohydrocool.jpeg)
  
 O Tinkercad não tem todas as peças usadas no protótipo, então algumas aparecem trocadas por equivalentes do simulador. **Os pinos são exatamente os mesmos** da montagem real:
  
