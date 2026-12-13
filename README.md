@@ -8,6 +8,8 @@ O Hydrocool é uma parada de ônibus que se refresca sozinha. Ela combina ventil
  
 Este repositório reúne o código e o guia para montar e executar o **protótipo em escala** do Hydrocool.
  
+🌐 **Site do projeto:** [hydrocool-g6.github.io](https://hydrocool-g6.github.io)
+ 
 ---
  
 ## 🌡️ Como o Hydrocool funciona
@@ -111,7 +113,7 @@ O esquemático foi feito no Tinkercad. Os **pinos são os mesmos** da montagem r
 1. Baixe ou clone este repositório:
  
 ```bash
-git clone <link-do-repositorio>
+git clone https://github.com/LauraLCarvalho/Hydrocool-Grupo6.git
 ```
  
 2. Abra o arquivo `hydrocool.ino` na Arduino IDE.
