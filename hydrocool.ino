@@ -3,7 +3,6 @@
 #include <DHT.h>
 #include <Ultrasonic.h>
 
-// Pinos
 const int MOTORES[2] = {3, 4};
 const int PIN_NEVOA = 10;
 const int PIN_TRIG = 7;
@@ -12,15 +11,13 @@ const int PIN_ECHO = 8;
 DHT dht(13, DHT22);
 Ultrasonic ultrasonic(PIN_TRIG, PIN_ECHO);
 
-// Limites
-const int DIST_CM = 100;
+const int DIST_CM = 9;
 const float TEMP_VENT = 21.0;
 const float TEMP_NEVOA = 21.0;
 const float UMID_NEVOA = 74.0;
 
 bool nevoaLigada = false;
 
-// Envia os cliques para controlar a maquina
 void clicar(int vezes) {
   for (int i = 0; i < vezes; i++) {
     digitalWrite(PIN_NEVOA, HIGH);
@@ -49,69 +46,42 @@ void setup() {
 }
 
 void loop() {
-
-  // Leitura dos sensores
   long d = ultrasonic.read();
   float t = dht.readTemperature();
   float u = dht.readHumidity();
 
-  // Verifica se as leituras do DHT22 sao validas
-  if (isnan(t) || isnan(u)) {
-    Serial.println("Erro na leitura do sensor DHT22");
+  bool pessoa = (d > 0 && d < DIST_CM);
 
-    // Mantem os motores e a nevoa desligados por seguranca
-    for (int i = 0; i < 2; i++) {
-      digitalWrite(MOTORES[i], LOW);
-    }
+  bool ventilador = pessoa;
+  bool nevoa = pessoa;
 
-    if (nevoaLigada) {
-      Serial.println("ENVIANDO COMANDO PARA DESLIGAR NEVOA");
-      clicar(2);
-      nevoaLigada = false;
-    }
-
-    delay(2000);
-    return;
-  }
-
-  // Condicoes de funcionamento
-  bool pessoa = (d > 0 && d <= DIST_CM);
-
-  bool ventilador = (pessoa && t >= TEMP_VENT);
-
-  bool nevoa = (
-    pessoa &&
-    t >= TEMP_NEVOA &&
-    u <= UMID_NEVOA
-  );
-
-  // Controle dos motores
-  for (int i = 0; i < 2; i++) {
-    digitalWrite(MOTORES[i], ventilador ? HIGH : LOW);
-  }
-
-  // Controle da nevoa
   if (nevoa && !nevoaLigada) {
-
     Serial.println("ENVIANDO COMANDO PARA LIGAR NEVOA");
 
     clicar(2);
     nevoaLigada = true;
 
+    for (int i = 0; i < 2; i++) {
+      digitalWrite(MOTORES[i], HIGH);
+    }
+
     Serial.println("NEVOA LIGADA");
+    delay(5000);
+  }
 
-  } 
-  else if (!nevoa && nevoaLigada) {
-
+  if (!nevoa && nevoaLigada) {
     Serial.println("ENVIANDO COMANDO PARA DESLIGAR NEVOA");
 
     clicar(2);
     nevoaLigada = false;
 
+    for (int i = 0; i < 2; i++) {
+      digitalWrite(MOTORES[i], LOW);
+    }
+
     Serial.println("NEVOA DESLIGADA");
   }
 
-  // Monitor serial
   Serial.print("Distancia: ");
   Serial.print(d);
 
@@ -129,3 +99,4 @@ void loop() {
 
   delay(2000);
 }
+
